@@ -1,0 +1,6 @@
+# Matrix registry seed is the first training seed. All arms come from main-v1.
+data: {task: countdown}
+algorithm: {name: countdown_main}
+sampler: {name: matrix}
+train: {seed: 123}
+protocol: configs/main_protocol.yaml

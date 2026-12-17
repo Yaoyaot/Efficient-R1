@@ -1,0 +1,23 @@
+data:
+  task: toy
+  left_win: 0.2
+  right_win: 0.8
+algorithm:
+  name: ppo_vs_reinforce
+  initial_logit: 0.0
+  initial_value: 0.0
+  ema_decay: 0.9
+  gamma: 1.0
+  gae_lambda: 0.95
+  normalize: true
+  clip_eps: 0.2
+  value_coef: 0.5
+sampler:
+  name: bernoulli
+  batch_size: 32
+train:
+  seed: 42
+  extra_seeds: [123, 2026]
+  rounds: 200
+  policy_epochs: 4
+  lr: 0.5

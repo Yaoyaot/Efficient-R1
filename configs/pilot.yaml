@@ -1,0 +1,23 @@
+# 5.5 calibration only. Both arms start from the same M1 and fresh sampler.
+data: {task: countdown, mask: configs/sft_mask.yaml, subset_seed: 271828, train_size: 1000, val_size: 16}
+algorithm: {name: pilot, loss: configs/grpo_loss.yaml}
+sampler:
+  name: pair
+  post_filter: configs/post_filter.yaml
+  difficulty: configs/difficulty.yaml
+  bds: configs/bds.yaml
+start: configs/rl_start.yaml
+checkpoint_every: 10
+train:
+  seed: 42
+  rounds: 45
+  budget: 30000
+  policy_epochs: 2
+  microbatch_size: 1
+  learning_rate: 0.00001
+  max_grad_norm: 1.0
+generation:
+  group_size: 4
+  max_prompt_tokens: 512
+  max_new_tokens: 384
+  temperature: 0.8

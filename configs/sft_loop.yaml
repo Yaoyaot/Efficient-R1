@@ -1,0 +1,9 @@
+# Single-device loop settings. The CPU check uses synthetic token IDs only.
+seed: 42
+epochs: 1
+microbatch_size: 2
+accumulation_steps: 8
+learning_rate: 0.0001
+weight_decay: 0.0
+max_grad_norm: 1.0
+schedule: linear

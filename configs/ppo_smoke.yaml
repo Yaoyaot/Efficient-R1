@@ -1,0 +1,18 @@
+# E2 uses the same draw, M1, generation settings and optimizer for both arms.
+data: {task: countdown, mask: configs/sft_mask.yaml}
+algorithm: {name: ppo_smoke, loss: configs/grpo_loss.yaml, gae: configs/ppo_gae.yaml, value_coef: 0.5}
+sampler: {name: s0}
+start: configs/rl_start.yaml
+checkpoint_every: 5
+train:
+  seed: 42
+  rounds: 10
+  policy_epochs: 2
+  microbatch_size: 1
+  learning_rate: 0.00001
+  max_grad_norm: 1.0
+generation:
+  group_size: 4
+  max_prompt_tokens: 512
+  max_new_tokens: 384
+  temperature: 0.8

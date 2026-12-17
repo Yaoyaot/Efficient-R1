@@ -1,0 +1,14 @@
+# "compare" runs all three estimators on the same episodes.
+data:
+  task: random_walk
+algorithm:
+  name: mc
+  alpha: 0.1
+  gamma: 1.0
+  trace_decay: 0.8
+  initial_value: 0.5
+sampler:
+  name: uniform
+train:
+  seed: 42
+  episodes: 500

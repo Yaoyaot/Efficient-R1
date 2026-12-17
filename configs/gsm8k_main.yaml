@@ -1,0 +1,6 @@
+# E5. Register with the first seed, resolve both seeds and budgets from main-v1.
+data: {task: gsm8k}
+algorithm: {name: gsm8k_main}
+sampler: {name: matrix}
+train: {seed: 123}
+protocol: configs/main_protocol.yaml

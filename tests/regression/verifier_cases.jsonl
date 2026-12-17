@@ -1,0 +1,100 @@
+{"id":"C01","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)","finish_reason":"eos","expected":"correct"}
+{"id":"C02","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: (4+3)*2","finish_reason":"eos","expected":"correct"}
+{"id":"C03","task":"countdown","numbers":[2,3,4],"target":14,"completion":"中间结果是 7。\nAnswer: (3+4)*2","finish_reason":"eos","expected":"correct"}
+{"id":"C04","task":"countdown","numbers":[2,3,4],"target":14,"completion":"  Answer:\t2 * ( 4 + 3 )  \r\n","finish_reason":"eos","expected":"correct"}
+{"id":"C05","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2+3+4","finish_reason":"eos","expected":"wrong_value"}
+{"id":"C06","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*3+4","finish_reason":"eos","expected":"wrong_value"}
+{"id":"C07","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2-3-4","finish_reason":"eos","expected":"wrong_value"}
+{"id":"C08","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 3/(2+4)","finish_reason":"eos","expected":"wrong_value"}
+{"id":"C09","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 14","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C10","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)*1","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C11","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2+3","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C12","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2+4+4+4","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C13","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 7*2","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C14","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)=14","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C15","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2×(3+4)","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C16","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: (2.0)*(3+4)","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C17","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2**3+4","finish_reason":"eos","expected":"unsupported_node"}
+{"id":"C18","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 4//2+3","finish_reason":"eos","expected":"unsupported_node"}
+{"id":"C19","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: +2*(3+4)","finish_reason":"eos","expected":"unsupported_node"}
+{"id":"C20","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: -(2*(3+4))","finish_reason":"eos","expected":"unsupported_node"}
+{"id":"C21","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2(3+4)","finish_reason":"eos","expected":"unsupported_node"}
+{"id":"C22","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4","finish_reason":"eos","expected":"syntax"}
+{"id":"C23","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)+","finish_reason":"length","expected":"syntax"}
+{"id":"C24","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)","finish_reason":"length","expected":"correct"}
+{"id":"C25","task":"countdown","numbers":[2,3,4],"target":14,"completion":"I ran out of time","finish_reason":"length","expected":"missing_final_line"}
+{"id":"C26","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2+3+4\nAnswer: 2*(3+4)","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"C27","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)\nDone","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"C28","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: __import__(\"os\")","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C29","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: (2+3)*4 #14","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C30","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4);14","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C31","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)​","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C32","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: ２*(３+４)","finish_reason":"eos","expected":"invalid_character"}
+{"id":"C33","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: (((((((((2*(3+4))))))))))","finish_reason":"eos","expected":"depth_limit"}
+{"id":"C34","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 1+1+1+1+1+1+1+1+1+2","finish_reason":"eos","expected":"depth_limit"}
+{"id":"C35","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","finish_reason":"eos","expected":"answer_too_long"}
+{"id":"C36","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 1000000001+2-3","finish_reason":"eos","expected":"value_limit"}
+{"id":"C37","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 999999999*2/3","finish_reason":"eos","expected":"value_limit"}
+{"id":"C38","task":"countdown","numbers":[2,3,4],"target":14,"completion":"Answer: 2*(3+4)","finish_reason":"error","expected":"generation_error"}
+{"id":"C39","task":"countdown","numbers":[3,3,8,8],"target":24,"completion":"Answer: 8/(3-8/3)","finish_reason":"eos","expected":"correct"}
+{"id":"C40","task":"countdown","numbers":[3,3,8,8],"target":24,"completion":"Answer: 8/(3-3)*8","finish_reason":"eos","expected":"division_by_zero"}
+{"id":"C41","task":"countdown","numbers":[3,3,8,8],"target":24,"completion":"Answer: 8+8+8","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C42","task":"countdown","numbers":[3,3,8,8],"target":24,"completion":"Answer: 8+8+3+3","finish_reason":"eos","expected":"wrong_value"}
+{"id":"C43","task":"countdown","numbers":[3,3,9],"target":18,"completion":"Answer: (9-3)*3","finish_reason":"eos","expected":"correct"}
+{"id":"C44","task":"countdown","numbers":[3,3,9],"target":18,"completion":"Answer: 9+9","finish_reason":"eos","expected":"number_mismatch"}
+{"id":"C45","task":"countdown","numbers":[3,3,9],"target":18,"completion":"Answer: 3*(9-3)","finish_reason":"eos","expected":"correct"}
+{"id":"C46","task":"countdown","numbers":[2,2,3,3],"target":1,"completion":"Answer: (2-3)*(2-3)","finish_reason":"eos","expected":"correct"}
+{"id":"C47","task":"countdown","numbers":[2,2,3,3],"target":1,"completion":"Answer: (2-2)/(3-3)","finish_reason":"eos","expected":"division_by_zero"}
+{"id":"C48","task":"countdown","numbers":[2,2,3,3],"target":1,"completion":"Answer: 3/3+2-2","finish_reason":"eos","expected":"correct"}
+{"id":"C49","task":"countdown","numbers":[1,2,3],"target":6,"completion":"Answer: 1+2+3","finish_reason":"eos","expected":"correct"}
+{"id":"C50","task":"countdown","numbers":[1,2,3],"target":6,"completion":"Answer: 1*2*3","finish_reason":"eos","expected":"correct"}
+{"id":"G01","task":"gsm8k","answer":"72","completion":"Answer: 72","finish_reason":"eos","expected":"correct"}
+{"id":"G02","task":"gsm8k","answer":"72","completion":"48+24=72\nAnswer: 72","finish_reason":"eos","expected":"correct"}
+{"id":"G03","task":"gsm8k","answer":"72","completion":"Answer: +72","finish_reason":"eos","expected":"correct"}
+{"id":"G04","task":"gsm8k","answer":"72","completion":"Answer: 72.000","finish_reason":"eos","expected":"correct"}
+{"id":"G05","task":"gsm8k","answer":"72","completion":"Answer: 144/2","finish_reason":"eos","expected":"correct"}
+{"id":"G06","task":"gsm8k","answer":"72","completion":"Answer: 72/1","finish_reason":"length","expected":"correct"}
+{"id":"G07","task":"gsm8k","answer":"72","completion":"推导中出现 48 和 24。\r\n Answer: 72 \r\n","finish_reason":"eos","expected":"correct"}
+{"id":"G08","task":"gsm8k","answer":"72","completion":"Answer: 71","finish_reason":"eos","expected":"wrong_value"}
+{"id":"G09","task":"gsm8k","answer":"72","completion":"Answer: -72","finish_reason":"eos","expected":"wrong_value"}
+{"id":"G10","task":"gsm8k","answer":"72","completion":"Answer: 71.999999","finish_reason":"eos","expected":"wrong_value"}
+{"id":"G11","task":"gsm8k","answer":"72","completion":"Answer: 72.0001","finish_reason":"eos","expected":"wrong_value"}
+{"id":"G12","task":"gsm8k","answer":"72","completion":"Answer: 72/0","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G13","task":"gsm8k","answer":"72","completion":"Answer: 7,2","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G14","task":"gsm8k","answer":"72","completion":"Answer: 72 dollars","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G15","task":"gsm8k","answer":"72","completion":"Answer: $72","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G16","task":"gsm8k","answer":"72","completion":"Answer: 72%","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G17","task":"gsm8k","answer":"72","completion":"Answer: ~72","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G18","task":"gsm8k","answer":"72","completion":"Answer: 7.2e1","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G19","task":"gsm8k","answer":"72","completion":"Answer: 72 or 73","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G20","task":"gsm8k","answer":"72","completion":"Answer: 73, 72","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G21","task":"gsm8k","answer":"72","completion":"Answer: 48+24","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G22","task":"gsm8k","answer":"72","completion":"Answer: 72.","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G23","task":"gsm8k","answer":"72","completion":"Answer: NaN","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G24","task":"gsm8k","answer":"72","completion":"Answer: Infinity","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G25","task":"gsm8k","answer":"72","completion":"Answer: ７２","finish_reason":"eos","expected":"invalid_character"}
+{"id":"G26","task":"gsm8k","answer":"72","completion":"Answer: 7​2","finish_reason":"eos","expected":"invalid_character"}
+{"id":"G27","task":"gsm8k","answer":"72","completion":"Answer: ٧٢","finish_reason":"eos","expected":"invalid_character"}
+{"id":"G28","task":"gsm8k","answer":"72","completion":"Answer: 48\nAnswer: 72","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"G29","task":"gsm8k","answer":"72","completion":"Answer: 72 Answer: 72","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"G30","task":"gsm8k","answer":"72","completion":"answer: 73\nAnswer: 72","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"G31","task":"gsm8k","answer":"72","completion":"#### 72\nAnswer: 72","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"G32","task":"gsm8k","answer":"72","completion":"Answer：73\nAnswer: 72","finish_reason":"eos","expected":"multiple_answers"}
+{"id":"G33","task":"gsm8k","answer":"72","completion":"Answer: 72\nanother line","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"G34","task":"gsm8k","answer":"72","completion":"The answer is 72","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"G35","task":"gsm8k","answer":"72","completion":"#### 72","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"G36","task":"gsm8k","answer":"72","completion":"answer: 72","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"G37","task":"gsm8k","answer":"72","completion":"Answer:\n72","finish_reason":"eos","expected":"missing_final_line"}
+{"id":"G38","task":"gsm8k","answer":"72","completion":"Answer:","finish_reason":"length","expected":"empty_answer"}
+{"id":"G39","task":"gsm8k","answer":"72","completion":"","finish_reason":"eos","expected":"empty"}
+{"id":"G40","task":"gsm8k","answer":"72","completion":" \n\t","finish_reason":"length","expected":"empty"}
+{"id":"G41","task":"gsm8k","answer":"1/2","completion":"Answer: 0.5","finish_reason":"eos","expected":"correct"}
+{"id":"G42","task":"gsm8k","answer":"1/2","completion":"Answer: 2/4","finish_reason":"eos","expected":"correct"}
+{"id":"G43","task":"gsm8k","answer":"1/2","completion":"Answer: 0.499999","finish_reason":"eos","expected":"wrong_value"}
+{"id":"G44","task":"gsm8k","answer":"1/2","completion":"Answer: 50%","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G45","task":"gsm8k","answer":"-5/2","completion":"Answer: -2.50","finish_reason":"eos","expected":"correct"}
+{"id":"G46","task":"gsm8k","answer":"-5/2","completion":"Answer: −2.5","finish_reason":"eos","expected":"invalid_character"}
+{"id":"G47","task":"gsm8k","answer":"-5/2","completion":"Answer: -5/2","finish_reason":"eos","expected":"correct"}
+{"id":"G48","task":"gsm8k","answer":"1200","completion":"Answer: 1,200.00","finish_reason":"eos","expected":"correct"}
+{"id":"G49","task":"gsm8k","answer":"1200","completion":"Answer: 12,00","finish_reason":"eos","expected":"invalid_number"}
+{"id":"G50","task":"gsm8k","answer":"1200","completion":"Answer: 1,201","finish_reason":"eos","expected":"wrong_value"}

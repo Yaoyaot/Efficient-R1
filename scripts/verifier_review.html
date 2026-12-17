@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient-R1 · R0 人工复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#182c41;font:16px/1.6 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px}h1{font-size:26px;margin:8px 0}
+header,nav,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav{justify-content:space-between}
+section,details{background:white;border:1px solid #d6dee8;border-radius:12px;padding:20px;margin:16px 0}
+small,summary{color:#465b72}summary,button{cursor:pointer}progress{width:100%;accent-color:#08786e}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #aab8c7;border-radius:7px;padding:8px 12px}
+button:hover,button[aria-pressed=true]{background:#e3f4f1;border-color:#08786e}
+#save{color:white;background:#076c64;border:0}textarea{width:100%;display:block;margin-top:6px}
+pre{font:16px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#eef3f9;border-radius:7px}
+#feedback{font-weight:600;min-height:26px}#feedback.diff{color:#a23415}#feedback.same{color:#05695d}
+.choices button{flex:1 1 170px}#prompt{font-size:19px;font-weight:600;margin:8px 0}
+</style>
+<main>
+<header><strong>Efficient-R1　/　2.3</strong><button id="save">导出复核记录 JSON</button></header>
+<h1>R0 奖励人工复核</h1>
+<small id="status"></small>
+<progress id="progress"></progress>
+<details open><summary>判定约定</summary>
+<p>末行必须使用唯一的 <code>Answer:</code>，区分大小写，允许前文推导和尾部空行。重复标记（含混用 <code>####</code>）、多个候选或没有答案均无效。终值限 128 字符，仅接受 ASCII，注意全角数字、特殊减号和隐藏字符。</p>
+<p>Countdown 要按给定次数用完全部数字，仅允许二元 <code>+ - * /</code> 和括号，允许中间负值和分数。拒绝除零、一元符号、括号或表达式树深度超过 8、分子绝对值或分母超过 10 亿的表达式。</p>
+<p>GSM8K 允许带符号整数、有限小数、分数和规范千位逗号。小数点两侧都要有数字。拒绝单位、百分号、近似和科学计数法。</p>
+达到长度上限（length）仍按已生成内容判定，生成错误（error）视为无效。先独立判断，再查看程序结果。
+</details>
+<nav><button id="prev">上一题</button><select id="jump" aria-label="选择样本"></select>
+<button id="todo">下一条未审</button><button id="next">下一题</button></nav>
+<section>
+<small id="meta"></small>
+<div id="prompt"></div>
+<pre id="completion"></pre>
+<details><summary>显示空白和 Unicode 转义</summary><pre id="raw"></pre></details>
+<div class="choices">
+<button data-choice="correct">合法且正确　1 分</button>
+<button data-choice="wrong_value">合法但算错　0 分</button>
+<button data-choice="invalid">无效　0 分</button>
+</div>
+<p id="feedback" aria-live="polite"></p>
+<label>分歧说明与修正建议<textarea id="note" rows="2" placeholder="若有分歧，请说明理由。"></textarea></label>
+</section>
+<small id="storage"></small>
+</main>
+<script>
+const audit=/*AUDIT_DATA*/;
+const rows=audit.rows, key="efficient-r1:"+audit.cases_sha256+audit.verifier_sha256;
+const el=id=>document.getElementById(id);
+let index=0, reviews={};
+try{reviews=JSON.parse(localStorage.getItem(key)||"{}")}catch{}
+const prediction=r=>r.machine.validity?r.machine.reason:"invalid";
+const different=r=>reviews[r.id]?.choice && reviews[r.id].choice!==prediction(r);
+const pending=r=>!reviews[r.id]?.choice || (different(r)&&!reviews[r.id].note?.trim());
+const first=rows.findIndex(pending);
+if(first>=0)index=first;
+for(const row of rows)el("jump").add(new Option(row.id));
+const choices=document.querySelectorAll("[data-choice]");
+function store(){
+  try{localStorage.setItem(key,JSON.stringify(reviews));el("storage").textContent="进度仅保存在本机当前浏览器。完成后请导出 JSON 留档。"}
+  catch{el("storage").textContent="浏览器未保存进度。请在关闭页面前导出 JSON。"}
+}
+function update(){
+  const count=rows.filter(r=>reviews[r.id]?.choice).length;
+  const missing=rows.filter(pending).length;
+  el("progress").max=rows.length;el("progress").value=rows.length-missing;
+  el("status").textContent="已判 "+count+" / "+rows.length+"　分歧 "+rows.filter(different).length+"　待判或待说明 "+missing;
+  rows.forEach((r,i)=>el("jump").options[i].text=r.id+(different(r)?"　分歧":pending(r)?"":"　✓"));
+}
+function show(){
+  const r=rows[index], review=reviews[r.id]||{};
+  el("jump").selectedIndex=index;
+  el("meta").textContent=r.id+"　"+r.task+"　结束方式 "+r.finish_reason+"　"+audit.version;
+  el("prompt").textContent=r.task==="countdown"?"输入 ["+r.numbers.join(", ")+"]　目标 "+r.target:"参考值 "+r.answer;
+  el("completion").textContent=r.completion||"（空输出）";
+  el("raw").textContent=JSON.stringify(r.completion).replace(/[^\x20-\x7e]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+  choices.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.choice===review.choice)));
+  el("feedback").className=different(r)?"diff":"same";
+  el("feedback").textContent=review.choice?(different(r)?"有分歧，请记录原因。":"判定一致。")+"程序返回 "+r.machine.reason+"，奖励 "+r.machine.reward:"请选择你的判定。";
+  el("note").value=review.note||"";
+  update();
+}
+function change(field,value){
+  const id=rows[index].id;
+  reviews[id]={...reviews[id],[field]:value};
+  store();update();
+}
+choices.forEach(b=>b.onclick=()=>{change("choice",b.dataset.choice);show()});
+el("note").oninput=e=>change("note",e.target.value);
+el("prev").onclick=()=>{index=(index+rows.length-1)%rows.length;show()};
+el("next").onclick=()=>{index=(index+1)%rows.length;show()};
+el("jump").onchange=e=>{index=e.target.selectedIndex;show()};
+el("todo").onclick=()=>{
+  for(let step=1;step<=rows.length;step++){
+    const i=(index+step)%rows.length;
+    if(pending(rows[i])){index=i;show();return}
+  }
+  el("feedback").textContent="所有样本已判，请导出记录并核查分歧。";
+};
+el("save").onclick=()=>{
+  const report={...audit, reviews, pending:rows.filter(pending).map(r=>r.id), disagreements:rows.filter(different).map(r=>r.id)};
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+  link.download="verifier-review-"+audit.version+".json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+show();
+</script>
+</html>

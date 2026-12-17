@@ -1,0 +1,5 @@
+# Shared loss settings for the CPU lesson and subsequent online runs.
+eps_low: 0.2
+eps_high: 0.2
+beta: 0.01
+reduction: sequence

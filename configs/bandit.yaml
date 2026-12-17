@@ -1,0 +1,18 @@
+data:
+  task: bandit
+  left_win: 0.2
+  right_win: 0.8
+algorithm:
+  name: reinforce
+  baseline: compare
+  ema_decay: 0.9
+  initial_logit: 0.0
+sampler:
+  name: bernoulli
+  groups: 8
+  group_size: 4
+train:
+  seed: 42
+  lr: 0.5
+  updates: 200
+  diagnostic_batches: 2048

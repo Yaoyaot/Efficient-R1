@@ -1,0 +1,40 @@
+# Relative asset paths are resolved from the project root. Edit path to reuse a local snapshot.
+qwen_common_files: &qwen_common
+  LICENSE: 832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e
+  generation_config.json: e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6
+  tokenizer.json: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+  tokenizer_config.json: 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583
+  merges.txt: 599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3
+  vocab.json: ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910
+models:
+  - id: Qwen/Qwen2.5-0.5B-Instruct
+    source: https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct
+    revision: 186d8559ad54c32cf47dc3a8225f993742c507b8
+    license: Apache-2.0
+    path: models/Qwen2.5-0.5B-Instruct
+    files:
+      <<: *qwen_common
+      config.json: 18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45
+      model.safetensors: fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe
+  - id: Qwen/Qwen2.5-1.5B-Instruct
+    source: https://modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct
+    revision: 3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34
+    license: Apache-2.0
+    path: models/Qwen2.5-1.5B-Instruct
+    files:
+      <<: *qwen_common
+      config.json: 98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670
+      model.safetensors: dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+gsm8k:
+  id: openai/grade-school-math
+  source: https://github.com/openai/grade-school-math
+  revision: 3101c7d5072418e28b9008a6636bde82a006892c
+  license: MIT
+  path: data/gsm8k
+  files:
+    LICENSE: 86bbb73e855821d7c401912fd4bf82e34313e6e3b6fd6f909f2b6cc9e209a53b
+    train.jsonl: 17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465
+    test.jsonl: 3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14
+  splits:
+    train: 7473
+    test: 1319

@@ -1,0 +1,7 @@
+# S2. Use only lazy round decay with the fixed Beta(1, 1) prior.
+decay: 0.995
+warmup_rounds: 20
+candidate_pool_size: 256
+exploit_percent: 75
+explore_percent: 15
+reprobe_percent: 10

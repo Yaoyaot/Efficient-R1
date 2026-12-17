@@ -1,0 +1,10 @@
+# E1. Separate train-only adapters, fixed final epoch, full validation against M0.
+data: {task: e1}
+algorithm: {name: sft}
+sampler: {name: shuffle}
+train: {seed: 42}
+loop: configs/sft_loop.yaml
+adapter: configs/lora.yaml
+mask: configs/sft_mask.yaml
+save_every: 100
+baseline: artifacts/runs/validation-m0-greedy_and_sampled-s314159-src6272a8b47bc1-1a526e815a02/summary.json

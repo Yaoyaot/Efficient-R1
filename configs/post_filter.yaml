@@ -1,0 +1,2 @@
+# S1 may generate at most this many extra groups per global target group.
+extra_group_multiplier: 3

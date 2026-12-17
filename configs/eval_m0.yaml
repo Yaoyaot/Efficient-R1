@@ -1,0 +1,23 @@
+# Evaluation-only run. train.seed is the shared run registry's seed field.
+train: {seed: 314159}
+algorithm: {name: m0}
+sampler: {name: greedy_and_sampled}
+model: Qwen/Qwen2.5-1.5B-Instruct
+assets: configs/assets.yaml
+system_prompt: "You are a helpful assistant. Solve the problem and follow the requested answer format."
+data:
+  task: validation
+  countdown:
+    manifest: data/countdown-v1/main/manifest.json
+    val_sha256: c586a8fa3d485ad218d4b4916b4bfde00a0a726d8b44ac9ea2e4f9b647dab95f
+  gsm8k:
+    manifest: data/gsm8k-v1/manifest.json
+    val_sha256: d84a25351eacbe2bc3b53023d5f653acef3d48da0f222025d97958d3f2c728b0
+generation:
+  batch_size: 2
+  samples: 4
+  max_prompt_tokens: 512
+  max_new_tokens: 384
+  temperature: 0.8
+  top_p: 1.0
+  top_k: 0

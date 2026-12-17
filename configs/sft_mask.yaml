@@ -1,0 +1,6 @@
+# Use the M0 system message, tokenizer snapshot and dataset manifests.
+evaluation: configs/eval_m0.yaml
+max_sequence_tokens: 1024
+train_sha256:
+  countdown: f34db926e8647f53aeec63cbc78076e84e2952faa2629aae38d79e64f3660e6e
+  gsm8k: 9eaada014bae58f3c47c91c8846a3d5b6ab04914b575fa9c4aef2f58f29240ea

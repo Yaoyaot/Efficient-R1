@@ -1,0 +1,9 @@
+# E6. Each independent round begins at the same M1.
+data: {task: countdown, mask: configs/sft_mask.yaml}
+algorithm: {name: profile, loss: configs/grpo_loss.yaml}
+sampler: {name: fixed}
+start: configs/rl_start.yaml
+protocol: configs/main_protocol.yaml
+warmup_rounds: 3
+measured_rounds: 20
+train: {seed: 42}

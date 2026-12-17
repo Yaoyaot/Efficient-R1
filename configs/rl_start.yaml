@@ -1,0 +1,11 @@
+# E1 validation decisions. Paths are relative to the original run directory.
+run_id: e1-sft-shuffle-s42-src21113d163837-c362a43479f2
+base_sha256: dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+lora: {rank: 16, alpha: 32, dropout: 0.0, target_modules: [q_proj, k_proj, v_proj, o_proj]}
+tasks:
+  countdown:
+    checkpoint: countdown/checkpoints/step-00000313
+    adapter_sha256: ecc258f6dd041f94ff8d8df15f3818c6dd9b342b825f9e4dbf0172e22bb1dc43
+  gsm8k:
+    checkpoint: gsm8k/checkpoints/step-00000436
+    adapter_sha256: 7b03d620749adb53d065c21dacabe5f5a01a4856477107d0f0e7b2080e871b66

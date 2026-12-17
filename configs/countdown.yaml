@@ -1,0 +1,7 @@
+seed: 1729
+numbers: [1, 20]
+ood_numbers: [21, 40]
+targets: [10, 200]
+profiles:
+  pilot: {train: 1000, val: 100, test: 200, ood: 300}
+  main: {train: 5000, val: 500, test: 1000, ood: 300}

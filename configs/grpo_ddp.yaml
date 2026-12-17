@@ -1,0 +1,17 @@
+# Single-node S0 on Countdown M1. One local group, two synchronized updates per round.
+data: {task: countdown, mask: configs/sft_mask.yaml}
+algorithm: {name: grpo_ddp, loss: configs/grpo_loss.yaml}
+sampler: {name: s0}
+start: configs/rl_start.yaml
+train:
+  seed: 42
+  rounds: 10
+  policy_epochs: 2
+  microbatch_size: 1
+  learning_rate: 0.00001
+  max_grad_norm: 1.0
+generation:
+  group_size: 4
+  max_prompt_tokens: 512
+  max_new_tokens: 384
+  temperature: 0.8

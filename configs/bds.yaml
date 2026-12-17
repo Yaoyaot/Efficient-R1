@@ -1,0 +1,3 @@
+# S3 adds these cost settings to the shared settings in difficulty.yaml.
+ema_alpha: 0.2
+cost_floor: 64

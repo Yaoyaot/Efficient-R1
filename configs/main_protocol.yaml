@@ -1,0 +1,64 @@
+# Pre-registered E4/E5 inputs. Read with read_yaml_mapping, not a train command.
+version: main-v1
+frozen_on: "2026-12-15"
+pilot: countdown-pilot-pair-s42-src9a5d1487759b-4474f144b9e8
+pilot_summary_sha256: fe825241246933b37ebc9b5e39534bd2ba8feafaa2fe47614fe8402581a1bbcf
+environment_lock_sha256: d6533556e65d6618217c25a15037a88ec93679a226937e61b0211d652d8f181b
+seeds: [123, 2026]
+world_size: 4
+session_minutes: 110
+checkpoint_every: 100
+checkpoint_selection: last_budget_boundary
+tasks:
+  countdown:
+    methods: [s0, s1, s2, s3]
+    train_size: 5000
+    budget: 150000
+    interim_tokens: [75000]
+    val_size: 500
+    test_size: 1000
+    ood_size: 300
+  gsm8k:
+    methods: [s0, s3]
+    train_size: 6973
+    budget: 300000
+    interim_tokens: [150000]
+    val_size: 500
+    test_size: 1319
+train:
+  algorithm: grpo
+  reference: frozen_task_m1
+  reward: r0-v1
+  optimizer: adamw
+  learning_rate: 0.00001
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  policy_epochs: 2
+  microbatch_size: 1
+  autocast: bfloat16
+  adapter_dtype: float32
+generation:
+  prompts_per_rank: 1
+  group_size: 4
+  max_prompt_tokens: 512
+  max_new_tokens: 384
+  temperature: 0.8
+  top_p: 1.0
+  top_k: 0
+evaluation:
+  seed: 314159
+  subset_seed: 271828
+  interim_val_size: 100
+  samples: 4
+  batch_size: 2
+  primary: greedy_accuracy_s3_minus_s0
+  bootstrap: {seed: 314159, draws: 2000, unit: question, percentiles: [2.5, 97.5]}
+# Hash UTF-8 file bytes after CRLF to LF normalization.
+pins:
+  rl_start: {path: configs/rl_start.yaml, sha256: 9716a18f7d5d81bf6f78d0d523bd5a8133dab0a05d102be87b45a3c97c440008}
+  eval_m0: {path: configs/eval_m0.yaml, sha256: 88a8a22049ba987cd409124c4cdf2a683c95006daa28a6883dcdacb1de50b18e}
+  sft_mask: {path: configs/sft_mask.yaml, sha256: e206fa128a0a7b041e93860fac3141f4618d42fcba6da443839c3bb485ecb01f}
+  grpo_loss: {path: configs/grpo_loss.yaml, sha256: 4d7801a9d6a63306b31b638efe520c9e5da9e4124e65748aaaf7fe43c06477a1}
+  post_filter: {path: configs/post_filter.yaml, sha256: 6d28b3a5e648dc8e062467d30c21479330f3ec7a809a5c618cb6615e256ce2e1}
+  difficulty: {path: configs/difficulty.yaml, sha256: 9cabdcccedd77e57e9f1a28a03862d78da8c3462fe3b19f7c6bc9eb0ce05f3c9}
+  bds: {path: configs/bds.yaml, sha256: fce2b15e21d3e6907f73b5b8749975bf468e6e1c12e28be8ac1b4f6df26577f4}

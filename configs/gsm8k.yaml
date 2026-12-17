@@ -1,0 +1,4 @@
+revision: 3101c7d5072418e28b9008a6636bde82a006892c
+seed: 2718
+validation_size: 500
+pilot_train_size: 1000
